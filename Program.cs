@@ -42,6 +42,14 @@ internal class Program
         Console.WriteLine("After change");
         Console.WriteLine($"{deep.Destination.City} , {s1.Destination.City}");
         Console.WriteLine($"{deep.Description}, {s1.Description}");
+        Console.WriteLine($"Counter: {Shipment.Counter}");
+        #endregion
+        
+        Console.WriteLine($"Total Shipments Created :{Shipment.GetTotalShipmentsCreated()}");
+        #region 
+        string title = Console.ReadLine();
+        DeliveryUtilities.PrintSystemTitle(title);
+        
         #endregion
     }
     #region Theoretical Questions

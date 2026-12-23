@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -7,8 +8,8 @@ namespace ASSIGNMENTOOP05;
 
 internal class Shipment
 {
+    public static int Counter = 0;
 
-    
     private string trackingCode;
     private string description;
     private decimal weight;
@@ -90,8 +91,14 @@ internal class Shipment
         get;
     }
 
+    static Shipment()
+    {
+        Counter = 1;
+        Console.WriteLine("Shipment System Initialized");
+    }
     public Shipment(string trackingCode)
     {
+        Counter++;
         TrackingCode = trackingCode;
         Description = "Unknown";
         Weight = 1;
@@ -99,6 +106,8 @@ internal class Shipment
     }
     public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
     {
+        Counter++;
+
         TrackingCode = trackingCode;
         Description = description;
         Weight = weight;
@@ -139,16 +148,24 @@ internal class Shipment
     }
     public Shipment CopyShipment()
     {
+        Counter++;
         return new Shipment(TrackingCode, Description, Weight, DeliveryFee, Destination);
     }
     public Shipment ShallowCopy()
     {
+        Counter++;
         return (Shipment)this.MemberwiseClone();
     }
     public Shipment DeepCopy()
     {
+        Counter++;
         Shipment copy = (Shipment)this.MemberwiseClone();
-        copy.Destination = new DeliveryAddress(Destination.City, Destination.Street,Destination.BuildingNumber);
+        copy.Destination = new DeliveryAddress(Destination.City, Destination.Street, Destination.BuildingNumber);
         return copy;
     }
+    public static int GetTotalShipmentsCreated()
+    {
+        return Counter;
+    }
+
 }
