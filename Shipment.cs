@@ -6,7 +6,7 @@ using System.Text;
 
 namespace ASSIGNMENTOOP05;
 
-internal class Shipment
+internal partial class Shipment
 {
     public static int Counter = 0;
 
@@ -15,6 +15,7 @@ internal class Shipment
     private decimal weight;
     private decimal deliveryFee;
     private DeliveryAddress destination;
+    public string Status { get; set; }
     public DeliveryAddress Destination
     {
         get { return destination; }
@@ -86,7 +87,7 @@ internal class Shipment
         }
     }
 
-    public decimal EstimatedCost
+    public virtual decimal EstimatedCost
     {
         get;
     }
@@ -167,5 +168,8 @@ internal class Shipment
     {
         return Counter;
     }
-
+    partial void OnTrackingStatusChanged(string newStatus)
+    {
+        Console.WriteLine($"Tracking status changed to: {newStatus}");
+    }
 }
