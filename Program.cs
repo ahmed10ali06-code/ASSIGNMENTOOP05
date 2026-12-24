@@ -4,14 +4,17 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        #region Q1 Prac
+
         Shipment s1 = new Shipment("S1", "Books", 2, 60, new DeliveryAddress("Cairo", "Tahrir", 5));
+        //will go to the static constructor and runs once after createing this object
         Shipment s2 = s1;
         Shipment s3 = s1.CopyShipment();
         s1.Weight = 50;
 
         Console.WriteLine(s2.Weight);
         Console.WriteLine(s3.Weight);
+        Console.WriteLine(ReferenceEquals(s1, s2));
+        Console.WriteLine(ReferenceEquals(s1, s3));
 
         Console.WriteLine("-----------------------");
 
@@ -43,14 +46,30 @@ internal class Program
         Console.WriteLine($"{deep.Destination.City} , {s1.Destination.City}");
         Console.WriteLine($"{deep.Description}, {s1.Description}");
         Console.WriteLine($"Counter: {Shipment.Counter}");
-        #endregion
         
         Console.WriteLine($"Total Shipments Created :{Shipment.GetTotalShipmentsCreated()}");
-        #region 
+        Console.WriteLine("----------------------------------");
+        Console.WriteLine("Center name: ");
         string title = Console.ReadLine();
         DeliveryUtilities.PrintSystemTitle(title);
-        
-        #endregion
+        Console.WriteLine("-----------------Get Summary-----------------");
+        Console.WriteLine(ShipmentExtensions.GetSummary(s1));
+        Console.WriteLine("-----Is Delivered---------- ");
+        s2.UpdateTrackingStatus("Out For Delivery");
+        s3.UpdateTrackingStatus("Delivered");
+        Console.WriteLine(s1.GetSummary());   // SH001 | Standard | 3 KG | In Transit
+        Console.WriteLine($"SH001 Is Delivered : {s1.IsDelivered()}");
+        Console.WriteLine($"SH003 Is Delivered : {s3.IsDelivered()}");
+
+        //parial method is you didn't Implement the compiler will ignor the method and no error will happen 
+        //but if we put Implemention the compiler will see it 
+        Console.WriteLine("-----old methods-----------");
+        DeliveryCenter center = new DeliveryCenter();
+        center.AddShipment(s1);
+        center.AddShipment(deep);
+        center.PrintAllShipments();
+        center.PrintTrackingStatuses();
+
 
     }
     #region Theoretical Questions

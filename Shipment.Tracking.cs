@@ -6,7 +6,7 @@ namespace ASSIGNMENTOOP05
 {
     internal partial class Shipment
     {
-        public string TrackingStatus { get; set; }
+        public string TrackingStatus { get; set; } = "In Transit";
 
         public string GetTrackingStatus()
         {
@@ -18,7 +18,10 @@ namespace ASSIGNMENTOOP05
             TrackingStatus = newStatus;
             OnTrackingStatusChanged(newStatus); 
         }
-
+        //partial method with Implemention
+        partial void GetName(string name);
+        //partial method without Implemention
+        partial void Ignor();
 
     }
 }

@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using System.Security.Cryptography;
 using System.Text;
+using ASSIGNMENTOOP05.NewFolder;
 
 namespace ASSIGNMENTOOP05;
 
-internal partial class Shipment
+internal partial class Shipment : ITrackable
 {
     public static int Counter = 0;
 
@@ -15,7 +16,6 @@ internal partial class Shipment
     private decimal weight;
     private decimal deliveryFee;
     private DeliveryAddress destination;
-    public string Status { get; set; }
     public DeliveryAddress Destination
     {
         get { return destination; }
@@ -87,14 +87,11 @@ internal partial class Shipment
         }
     }
 
-    public virtual decimal EstimatedCost
-    {
-        get;
-    }
+    public virtual decimal EstimatedCost=> DeliveryFee + (Weight * 5);
 
     static Shipment()
     {
-        Counter = 1;
+        Counter = 0;
         Console.WriteLine("Shipment System Initialized");
     }
     public Shipment(string trackingCode)
@@ -126,6 +123,16 @@ internal partial class Shipment
 
 
     }
+    public virtual void PrintShipment()
+    {
+        Console.WriteLine($"TrackingCode: {TrackingCode}");
+        Console.WriteLine($"Description: {Description}");
+        Console.WriteLine($"Weight: {Weight}");
+        Console.WriteLine($"DeliveryFee: {DeliveryFee}");
+        Console.WriteLine($"Destination: {Destination?.GetFullAddress()}");
+        Console.WriteLine($"EstimatedCost: {EstimatedCost}");
+    }
+
     public decimal updateWeight(decimal weightUpdate)
     {
         if (weightUpdate <= 0)
@@ -172,4 +179,11 @@ internal partial class Shipment
     {
         Console.WriteLine($"Tracking status changed to: {newStatus}");
     }
+    public virtual decimal CalculateInsurance() => EstimatedCost * 0.05m;
+
+    partial void GetName(string name)
+    {
+        Console.WriteLine($"My name is {name}");
+    }
+
 }

@@ -9,12 +9,14 @@ namespace ASSIGNMENTOOP05
         public static string GetSummary(this Shipment shipment)
         {
             string type = shipment.GetType().Name.Replace("Shipment", "");
-            return $"{shipment.TrackingCode} | {type} | {shipment.Weight} KG | {shipment.Status}";
+            if (type == "") type = "Standard";
+
+            return $"{shipment.TrackingCode} | {type} | {shipment.Weight} KG | {shipment.TrackingStatus}";
         }
 
         public static bool IsDelivered(this Shipment shipment)
         {
-            return shipment.Status == "Delivered";
+            return shipment.TrackingStatus == "Delivered";
         }
 
     }
